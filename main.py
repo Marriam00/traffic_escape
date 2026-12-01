@@ -1,14 +1,13 @@
-from game import initial_state, successors, blocked_by
+from algorithms.dfs import dfs
+from algorithms.ucs import ucs
+from algorithms.greedy import greedy
+from algorithms.astar import astar
+from algorithms.genetic import genetic
 
-# Print the blocked_by table that level.py computed from the geometry.
-print("blocked_by:")
-for car, blockers in blocked_by.items():
-    print(" ", car, "is blocked by", blockers)
+runs = [("DFS", dfs), ("UCS", ucs), ("Greedy", greedy), ("A*", astar), ("Genetic", genetic)]
 
-print()
-
-state = initial_state()
-print("Start:", sorted(state[0]), "hearts:", state[1])
-
-for new_state, car, cost in successors(state):
-    print("Press", car, "->", sorted(new_state[0]), "hearts:", new_state[1])
+print(f"{'Algorithm':<10}{'Moves':<8}{'Nodes':<10}{'Time (s)':<10}")
+for name, run in runs:
+    path, nodes, elapsed = run()
+    moves = len(path) if path else "-"
+    print(f"{name:<10}{str(moves):<8}{nodes:<10}{elapsed:<10.6f}")
