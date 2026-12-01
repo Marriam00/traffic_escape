@@ -1,4 +1,5 @@
 from algorithms.best_first import best_first
 
-def greedy():
-    return best_first(lambda g, h: h)        # closest to the goal (by estimate)
+
+def greedy(max_nodes=None):
+    return best_first(lambda g, h: h, max_nodes)

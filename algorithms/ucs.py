@@ -1,4 +1,5 @@
 from algorithms.best_first import best_first
 
-def ucs():
-    return best_first(lambda g, h: g)        # cheapest path so far
+
+def ucs(max_nodes=None):
+    return best_first(lambda g, h: g, max_nodes)
